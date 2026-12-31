@@ -522,6 +522,38 @@ def test_ip_rate_limiter_blocks_after_per_minute_cap() -> None:
     assert limiter.try_consume("2.2.2.2") is True
 
 
+@pytest.mark.parametrize("case", ["quota", "count", "size", "total", "missing"])
+def test_index_files_deletes_rejected_uploads(case: str, monkeypatch, tmp_path: Path) -> None:
+    pytest.importorskip("gradio")
+    pytest.importorskip("langchain_qdrant")
+    from types import SimpleNamespace
+
+    import gradio_app
+
+    paths = [tmp_path / f"{i}.txt" for i in range(2)]
+    for path in paths:
+        path.write_text("conteúdo", encoding="utf-8")
+    files = [SimpleNamespace(name=str(p)) for p in paths]
+    state = None
+
+    if case == "quota":
+        state = {"uploads": gradio_app.MAX_INDEX_OPERATIONS_PER_SESSION}
+    elif case == "count":
+        monkeypatch.setattr(gradio_app, "MAX_FILES_PER_SESSION", 1)
+    elif case == "size":
+        monkeypatch.setattr(gradio_app, "MAX_FILE_SIZE_MB", 0)
+    elif case == "total":
+        monkeypatch.setattr(gradio_app, "MAX_TOTAL_SIZE_MB", 0)
+    else:
+        paths[0].unlink()
+
+    results = list(gradio_app.index_files(files, state))
+
+    assert len(results) == 1
+    assert "status-chip error" in results[0][1]
+    assert not any(p.exists() for p in paths)
+
+
 def test_api_query_timeout_returns_504(monkeypatch) -> None:
     """LLM travado vira 504 com mensagem clara em vez de pendurar a request."""
     pytest.importorskip("fastapi")
