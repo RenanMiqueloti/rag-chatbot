@@ -1,0 +1,750 @@
+[
+  {
+    "id": "q01",
+    "type": "paraphrase",
+    "question": "Quantos dias de férias eu tenho por ano?",
+    "evidence": [
+      "30 dias corridos de férias"
+    ],
+    "facts": [
+      [
+        "30",
+        "trinta"
+      ]
+    ]
+  },
+  {
+    "id": "q02",
+    "type": "paraphrase",
+    "question": "Em quantas partes posso dividir minhas férias?",
+    "evidence": [
+      "divididas em até três períodos"
+    ],
+    "facts": [
+      [
+        "3",
+        "tres"
+      ]
+    ]
+  },
+  {
+    "id": "q03",
+    "type": "paraphrase",
+    "question": "Quando divido as férias, qual o tamanho mínimo do período mais longo?",
+    "evidence": [
+      "pelo menos 14 dias corridos"
+    ],
+    "facts": [
+      [
+        "14",
+        "quatorze",
+        "catorze"
+      ]
+    ]
+  },
+  {
+    "id": "q04",
+    "type": "paraphrase",
+    "question": "Com quanta antecedência tenho que pedir férias?",
+    "evidence": [
+      "antecedência mínima de 45 dias"
+    ],
+    "facts": [
+      [
+        "45",
+        "quarenta e cinco"
+      ]
+    ]
+  },
+  {
+    "id": "q05",
+    "type": "lexical",
+    "question": "Até quando posso pedir o abono pecuniário?",
+    "evidence": [
+      "até 15 dias antes do fim do período aquisitivo"
+    ],
+    "facts": [
+      [
+        "15",
+        "quinze"
+      ]
+    ]
+  },
+  {
+    "id": "q06",
+    "type": "paraphrase",
+    "question": "Quanto posso gastar com comida por dia numa viagem a uma capital?",
+    "evidence": [
+      "limite de refeição é de R$ 85"
+    ],
+    "facts": [
+      [
+        "85"
+      ]
+    ]
+  },
+  {
+    "id": "q07",
+    "type": "paraphrase",
+    "question": "Qual o limite diário de refeição em viagem a uma cidade do interior?",
+    "evidence": [
+      "o limite cai para R$ 60"
+    ],
+    "facts": [
+      [
+        "60",
+        "sessenta"
+      ]
+    ]
+  },
+  {
+    "id": "q08",
+    "type": "paraphrase",
+    "question": "Quanto a empresa paga por quilômetro se eu usar meu carro?",
+    "evidence": [
+      "R$ 1,35 por quilômetro"
+    ],
+    "facts": [
+      [
+        "1,35"
+      ]
+    ]
+  },
+  {
+    "id": "q09",
+    "type": "lexical",
+    "question": "Qual o prazo para lançar as notas fiscais no sistema Cofre?",
+    "evidence": [
+      "em até 10 dias úteis"
+    ],
+    "facts": [
+      [
+        "10",
+        "dez"
+      ]
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "paraphrase",
+    "question": "Quem precisa aprovar um relatório de despesas de R$ 3.000?",
+    "evidence": [
+      "passa também pelo diretor financeiro"
+    ],
+    "facts": [
+      [
+        "diretor financeiro",
+        "diretoria financeira"
+      ]
+    ]
+  },
+  {
+    "id": "q11",
+    "type": "paraphrase",
+    "question": "Com quantos dias de antecedência devo comprar passagem aérea nacional?",
+    "evidence": [
+      "pelo menos 7 dias de antecedência"
+    ],
+    "facts": [
+      [
+        "7",
+        "sete"
+      ]
+    ]
+  },
+  {
+    "id": "q12",
+    "type": "paraphrase",
+    "question": "Qual o limite da diária de hotel em São Paulo?",
+    "evidence": [
+      "R$ 420 em São Paulo"
+    ],
+    "facts": [
+      [
+        "420"
+      ]
+    ]
+  },
+  {
+    "id": "q13",
+    "type": "paraphrase",
+    "question": "Qual o limite da diária de hotel em Belo Horizonte?",
+    "evidence": [
+      "R$ 300 nas demais cidades"
+    ],
+    "facts": [
+      [
+        "300"
+      ]
+    ]
+  },
+  {
+    "id": "q14",
+    "type": "lexical",
+    "question": "Qual o código do centro de custo de Operações?",
+    "evidence": [
+      "CC-4410 para Operações"
+    ],
+    "facts": [
+      [
+        "cc-4410",
+        "cc 4410",
+        "cc4410"
+      ]
+    ]
+  },
+  {
+    "id": "q15",
+    "type": "paraphrase",
+    "question": "Qual o valor da diária de alimentação numa viagem internacional?",
+    "evidence": [
+      "US$ 90"
+    ],
+    "facts": [
+      [
+        "90",
+        "noventa"
+      ]
+    ]
+  },
+  {
+    "id": "q16",
+    "type": "paraphrase",
+    "question": "A partir de quantas horas de voo um diretor pode viajar de executiva?",
+    "evidence": [
+      "mais de 8 horas de duração"
+    ],
+    "facts": [
+      [
+        "8",
+        "oito"
+      ]
+    ]
+  },
+  {
+    "id": "q17",
+    "type": "paraphrase",
+    "question": "Até quanto o seguro viagem internacional cobre de despesas médicas?",
+    "evidence": [
+      "US$ 60.000"
+    ],
+    "facts": [
+      [
+        "60000",
+        "60 mil",
+        "sessenta mil"
+      ]
+    ]
+  },
+  {
+    "id": "q18",
+    "type": "paraphrase",
+    "question": "Quantos caracteres a senha corporativa precisa ter no mínimo?",
+    "evidence": [
+      "no mínimo 14 caracteres"
+    ],
+    "facts": [
+      [
+        "14",
+        "quatorze",
+        "catorze"
+      ]
+    ]
+  },
+  {
+    "id": "q19",
+    "type": "paraphrase",
+    "question": "De quanto em quanto tempo preciso trocar a senha?",
+    "evidence": [
+      "trocadas a cada 180 dias"
+    ],
+    "facts": [
+      [
+        "180",
+        "cento e oitenta",
+        "6 meses",
+        "seis meses"
+      ]
+    ]
+  },
+  {
+    "id": "q20",
+    "type": "lexical",
+    "question": "Qual aplicativo é usado no segundo fator de autenticação?",
+    "evidence": [
+      "aplicativo Chave RC"
+    ],
+    "facts": [
+      [
+        "chave rc",
+        "chaverc"
+      ]
+    ]
+  },
+  {
+    "id": "q21",
+    "type": "paraphrase",
+    "question": "Como acesso os sistemas internos quando estou fora da empresa?",
+    "evidence": [
+      "pela VPN TúnelRC"
+    ],
+    "facts": [
+      [
+        "tunelrc",
+        "tunel rc"
+      ]
+    ]
+  },
+  {
+    "id": "q22",
+    "type": "paraphrase",
+    "question": "Perdi meu notebook. Em quanto tempo preciso avisar e por qual ramal?",
+    "evidence": [
+      "em até 2 horas pelo ramal 5050"
+    ],
+    "facts": [
+      [
+        "2",
+        "duas"
+      ],
+      [
+        "5050"
+      ]
+    ]
+  },
+  {
+    "id": "q23",
+    "type": "lexical",
+    "question": "O que é o MDM-RC?",
+    "evidence": [
+      "gerenciador de dispositivos MDM-RC"
+    ],
+    "facts": [
+      [
+        "gerenciador de dispositivos",
+        "gerenciamento de dispositivos",
+        "gestao de dispositivos",
+        "gerenciador de celulares"
+      ]
+    ]
+  },
+  {
+    "id": "q24",
+    "type": "paraphrase",
+    "question": "Quais dias da semana tenho que ir ao escritório?",
+    "evidence": [
+      "terça, quarta e quinta-feira"
+    ],
+    "facts": [
+      [
+        "terca"
+      ],
+      [
+        "quarta"
+      ],
+      [
+        "quinta"
+      ]
+    ]
+  },
+  {
+    "id": "q25",
+    "type": "paraphrase",
+    "question": "Qual o valor do auxílio home office?",
+    "evidence": [
+      "R$ 140 por mês"
+    ],
+    "facts": [
+      [
+        "140"
+      ]
+    ]
+  },
+  {
+    "id": "q26",
+    "type": "lexical",
+    "question": "Em qual categoria do portal de chamados peço um monitor?",
+    "evidence": [
+      "na categoria HO-02"
+    ],
+    "facts": [
+      [
+        "ho-02",
+        "ho 02",
+        "ho02"
+      ]
+    ]
+  },
+  {
+    "id": "q27",
+    "type": "paraphrase",
+    "question": "Quanto é o vale-refeição por dia?",
+    "evidence": [
+      "R$ 52 por dia útil"
+    ],
+    "facts": [
+      [
+        "52"
+      ]
+    ]
+  },
+  {
+    "id": "q28",
+    "type": "paraphrase",
+    "question": "Qual o limite da coparticipação por consulta no plano de saúde?",
+    "evidence": [
+      "limitada a R$ 45 por consulta"
+    ],
+    "facts": [
+      [
+        "45"
+      ]
+    ]
+  },
+  {
+    "id": "q29",
+    "type": "paraphrase",
+    "question": "Até que idade do filho vale o auxílio-creche?",
+    "evidence": [
+      "filhos de até 6 anos"
+    ],
+    "facts": [
+      [
+        "6",
+        "seis"
+      ]
+    ]
+  },
+  {
+    "id": "q30",
+    "type": "paraphrase",
+    "question": "A cada quantos quilômetros o caminhão faz revisão preventiva?",
+    "evidence": [
+      "a cada 20.000 km"
+    ],
+    "facts": [
+      [
+        "20000",
+        "20 mil",
+        "vinte mil"
+      ]
+    ]
+  },
+  {
+    "id": "q31",
+    "type": "paraphrase",
+    "question": "Com quantos km se troca o óleo do motor do caminhão?",
+    "evidence": [
+      "a cada 15.000 km"
+    ],
+    "facts": [
+      [
+        "15000",
+        "15 mil",
+        "quinze mil"
+      ]
+    ]
+  },
+  {
+    "id": "q32",
+    "type": "lexical",
+    "question": "Para que serve o formulário FR-12?",
+    "evidence": [
+      "checklist no formulário FR-12"
+    ],
+    "facts": [
+      [
+        "checklist",
+        "check-list",
+        "verificacao"
+      ]
+    ]
+  },
+  {
+    "id": "q33",
+    "type": "paraphrase",
+    "question": "Qual a pressão dos pneus nos eixos de tração?",
+    "evidence": [
+      "110 psi"
+    ],
+    "facts": [
+      [
+        "110"
+      ]
+    ]
+  },
+  {
+    "id": "q34",
+    "type": "lexical",
+    "question": "Bati o caminhão e ninguém se feriu. Qual código uso para abrir o processo?",
+    "evidence": [
+      "SIN-A para acidentes sem vítimas"
+    ],
+    "facts": [
+      [
+        "sin-a",
+        "sin a"
+      ]
+    ]
+  },
+  {
+    "id": "q35",
+    "type": "paraphrase",
+    "question": "Quando o motorista tem que pagar a franquia do seguro?",
+    "evidence": [
+      "houve dolo ou embriaguez"
+    ],
+    "facts": [
+      [
+        "dolo",
+        "embriaguez",
+        "embriagado"
+      ]
+    ]
+  },
+  {
+    "id": "q36",
+    "type": "paraphrase",
+    "question": "Qual a altura máxima para empilhar paletes?",
+    "evidence": [
+      "4,5 metros"
+    ],
+    "facts": [
+      [
+        "4,5",
+        "4.5",
+        "quatro metros e meio"
+      ]
+    ]
+  },
+  {
+    "id": "q37",
+    "type": "paraphrase",
+    "question": "Em que faixa de temperatura opera a câmara fria?",
+    "evidence": [
+      "entre 2 °C e 8 °C"
+    ],
+    "facts": [
+      [
+        "2"
+      ],
+      [
+        "8"
+      ]
+    ]
+  },
+  {
+    "id": "q38",
+    "type": "paraphrase",
+    "question": "De quanto em quanto tempo renovo o certificado de operador de empilhadeira?",
+    "evidence": [
+      "renovado a cada 2 anos"
+    ],
+    "facts": [
+      [
+        "2 anos",
+        "dois anos"
+      ]
+    ]
+  },
+  {
+    "id": "q39",
+    "type": "paraphrase",
+    "question": "Que horas começa a integração no primeiro dia?",
+    "evidence": [
+      "começa às 8h30"
+    ],
+    "facts": [
+      [
+        "8h30",
+        "8:30",
+        "8h 30",
+        "8 e 30",
+        "8 horas e 30"
+      ]
+    ]
+  },
+  {
+    "id": "q40",
+    "type": "paraphrase",
+    "question": "Quanto tempo dura o contrato de experiência?",
+    "evidence": [
+      "contrato de experiência tem 45 dias"
+    ],
+    "facts": [
+      [
+        "45",
+        "quarenta e cinco"
+      ]
+    ]
+  },
+  {
+    "id": "q41",
+    "type": "paraphrase",
+    "question": "Em quantos dias tenho que devolver o notebook depois de sair da empresa?",
+    "evidence": [
+      "em até 5 dias corridos"
+    ],
+    "facts": [
+      [
+        "5",
+        "cinco"
+      ]
+    ]
+  },
+  {
+    "id": "q42",
+    "type": "paraphrase",
+    "question": "A partir de que valor uma compra precisa de três orçamentos?",
+    "evidence": [
+      "acima de R$ 5.000"
+    ],
+    "facts": [
+      [
+        "5000",
+        "5 mil",
+        "cinco mil"
+      ]
+    ]
+  },
+  {
+    "id": "q43",
+    "type": "paraphrase",
+    "question": "Qual o prazo para pagar um fornecedor depois de receber a nota?",
+    "evidence": [
+      "28 dias após o recebimento"
+    ],
+    "facts": [
+      [
+        "28",
+        "vinte e oito"
+      ]
+    ]
+  },
+  {
+    "id": "q44",
+    "type": "paraphrase",
+    "question": "Qual o valor máximo de presente que posso aceitar de um fornecedor?",
+    "evidence": [
+      "brindes de fornecedores de até R$ 150"
+    ],
+    "facts": [
+      [
+        "150"
+      ]
+    ]
+  },
+  {
+    "id": "q45",
+    "type": "lexical",
+    "question": "Qual o nome do canal de denúncia?",
+    "evidence": [
+      "canal de denúncia Fala RC"
+    ],
+    "facts": [
+      [
+        "fala rc",
+        "falarc"
+      ]
+    ]
+  },
+  {
+    "id": "q46",
+    "type": "paraphrase",
+    "question": "Qual o prazo de entrega garantido para cidades do interior?",
+    "evidence": [
+      "no interior, o prazo é de 96 horas"
+    ],
+    "facts": [
+      [
+        "96",
+        "4 dias",
+        "quatro dias"
+      ]
+    ]
+  },
+  {
+    "id": "q47",
+    "type": "paraphrase",
+    "question": "Qual o teto da multa por atraso na entrega?",
+    "evidence": [
+      "limitada a 10% do frete"
+    ],
+    "facts": [
+      [
+        "10%",
+        "dez por cento"
+      ]
+    ]
+  },
+  {
+    "id": "q48",
+    "type": "paraphrase",
+    "question": "Qual o prazo de entrega de carga refrigerada?",
+    "evidence": [
+      "prazo próprio de 36 horas"
+    ],
+    "facts": [
+      [
+        "36",
+        "trinta e seis"
+      ]
+    ]
+  },
+  {
+    "id": "u01",
+    "type": "unanswerable",
+    "question": "Qual o valor do auxílio academia?",
+    "evidence": [],
+    "facts": []
+  },
+  {
+    "id": "u02",
+    "type": "unanswerable",
+    "question": "Quem é o presidente da Rota Clara Logística?",
+    "evidence": [],
+    "facts": []
+  },
+  {
+    "id": "u03",
+    "type": "unanswerable",
+    "question": "Qual o limite da diária de hotel em Buenos Aires?",
+    "evidence": [],
+    "facts": []
+  },
+  {
+    "id": "u04",
+    "type": "unanswerable",
+    "question": "Quantos dias de licença-paternidade a empresa dá?",
+    "evidence": [],
+    "facts": []
+  },
+  {
+    "id": "u05",
+    "type": "unanswerable",
+    "question": "Qual a senha do Wi-Fi do armazém?",
+    "evidence": [],
+    "facts": []
+  },
+  {
+    "id": "u06",
+    "type": "unanswerable",
+    "question": "Qual o salário inicial de um motorista?",
+    "evidence": [],
+    "facts": []
+  },
+  {
+    "id": "u07",
+    "type": "unanswerable",
+    "question": "A empresa paga participação nos lucros?",
+    "evidence": [],
+    "facts": []
+  },
+  {
+    "id": "u08",
+    "type": "unanswerable",
+    "question": "Qual o telefone da agência de viagens credenciada?",
+    "evidence": [],
+    "facts": []
+  }
+]
