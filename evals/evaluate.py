@@ -60,7 +60,7 @@ def llm_as_judge(
     Returns:
         Dict com scores e reasoning.
     """
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    llm = ChatOpenAI(model=os.getenv("EVAL_JUDGE_MODEL", "gpt-6-luna"))
 
     expected_section = f"\nExpected themes: {expected_themes}" if expected_themes else ""
 

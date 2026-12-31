@@ -48,9 +48,9 @@ def build_llm(provider: str | None = None) -> BaseChatModel:
     """Retorna o LLM configurado pelo env var LLM_PROVIDER.
 
     Providers suportados (default; override via env var de modelo):
-      - openai    → gpt-4o-mini  (OPENAI_MODEL; requer OPENAI_API_KEY)
+      - openai    → gpt-6-luna  (OPENAI_MODEL; requer OPENAI_API_KEY)
       - anthropic → claude-haiku-4-5  (ANTHROPIC_MODEL; requer ANTHROPIC_API_KEY)
-      - groq      → llama-3.3-70b-versatile  (GROQ_MODEL; requer GROQ_API_KEY; free tier rate-limited)
+      - groq      → openai/gpt-oss-120b  (GROQ_MODEL; requer GROQ_API_KEY; free tier rate-limited)
 
     Padrão: openai.
     """
@@ -67,11 +67,20 @@ def build_llm(provider: str | None = None) -> BaseChatModel:
     if provider == "groq":
         from langchain_groq import ChatGroq
 
-        return ChatGroq(model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"), temperature=0.2)
+        return ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=0.2)
 
     from langchain_openai import ChatOpenAI
 
-    return ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"), temperature=0.2)
+    model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+    # Modelos de raciocínio (o*, gpt-5+, gpt-6+) não aceitam temperature fora do padrão.
+    if _is_reasoning_model(model):
+        return ChatOpenAI(model=model)
+    return ChatOpenAI(model=model, temperature=0.2)
+
+
+def _is_reasoning_model(model: str) -> bool:
+    name = model.lower()
+    return name.startswith(("o1", "o3", "o4", "gpt-5", "gpt-6"))
 
 
 # ── State ─────────────────────────────────────────────────────────────────
