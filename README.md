@@ -219,6 +219,47 @@ Com tracing ativo, cada execução do pipeline registra inputs/outputs de cada n
 
 ---
 
+## Evals com baseline
+
+Quanto cada peça do pipeline ajuda de verdade? `evals/baseline.py` mede o pipeline contra baselines no mesmo dataset rotulado: 48 perguntas com resposta e 8 sem resposta sobre o manual de uma empresa fictícia (`evals/corpus/`). Como o corpus é inventado, o LLM não sabe nada de cabeça e o ganho do retrieval aparece limpo. As métricas são comparação de texto, sem LLM-juiz, e tudo roda de graça em CPU: embeddings, re-rank e o LLM `Qwen2.5-1.5B-Instruct`.
+
+```bash
+python -m evals.baseline                   # retrieval + geração (~1 h em CPU)
+python -m evals.baseline --retrieval-only  # só retrieval, ~1 min
+python -m evals.baseline --generator app   # usa o LLM_PROVIDER do .env
+```
+
+O workflow `Evals (baseline)` roda a parte de retrieval em todo PR que mexe em `app.py` ou `evals/`, e o eval completo quando é disparado à mão ou quando o PR recebe o label `eval-completo`. Tabela completa em [`evals/results/RESULTS.md`](evals/results/RESULTS.md).
+
+**Retrieval** (67 chunks, contexto top-5)
+
+| Variante | Hit@1 | Recall@5 | MRR@10 |
+|---|---|---|---|
+| Só BM25 | 69% | 77% | 0,722 |
+| Só semântica | 94% | 100% | 0,969 |
+| Híbrida (RRF) | 73% | 98% | 0,827 |
+| Híbrida + re-rank (app) | 90% | 100% | 0,938 |
+
+**Geração** (mesmo LLM e mesmo prompt do app)
+
+| Config | Acerto | Alucinação | Diz "Não sei" quando não há resposta | Precisão de citação |
+|---|---|---|---|---|
+| LLM sem retrieval | 0% | 0% | 100% | — |
+| Só semântica | 92% | 5% | 100% | 100% |
+| Híbrida (RRF) | 88% | 5% | 100% | 100% |
+| Híbrida + re-rank (app) | 90% | 7% | 100% | 97% |
+
+O que os números mostram:
+
+- Sem retrieval o LLM acerta 0%. Com contexto, acerta de 88% a 92% e continua dizendo "Não sei" nas 8 perguntas sem resposta.
+- Neste corpus, a busca só semântica (`multilingual-e5-small`) acha o trecho certo no top-5 em 100% das perguntas. O BM25 sozinho fica em 77% e, na fusão RRF, puxa o trecho certo pra baixo (Hit@1 cai de 94% para 73%).
+- O re-rank devolve o trecho certo ao topo (Hit@1 90%), mas desiste em 23% das perguntas, porque o cross-encoder `ms-marco-MiniLM-L-12-v2` foi treinado em inglês. Nesses casos o app manda a fusão inteira, cerca de 12 chunks em média, pro LLM.
+- Na geração, as três variantes com retrieval ficam dentro do intervalo de confiança de 95% umas das outras (n = 48), então este dataset não separa elas.
+
+Limites: a métrica de acerto é estrita (uma resposta certa que não usa a palavra esperada conta como erro), o corpus é pequeno e o LLM do eval é pequeno. O harness LLM-as-judge abaixo continua disponível pra quem tiver chave.
+
+---
+
 ## Evals — LLM-as-judge
 
 `evals/evaluate.py` roda contra `evals/dataset.json` e avalia cada resposta em três dimensões:
@@ -247,13 +288,19 @@ rag-chatbot/
 ├── rate_limits.py      # is_rate_limit helper + DailyRequestBudget
 ├── tor_exit_nodes.txt  # Snapshot da lista pública de Tor exits (fallback)
 ├── evals/
+│   ├── baseline.py     # Eval com baseline (BM25, semântica, híbrida, re-rank, sem retrieval)
+│   ├── metrics.py      # Métricas determinísticas do eval com baseline
+│   ├── baseline_dataset.json  # 56 perguntas rotuladas (evidência + fatos)
+│   ├── corpus/         # Manual de empresa fictícia usado no eval
+│   ├── results/        # Último resultado (RESULTS.md)
 │   ├── evaluate.py     # Harness LLM-as-judge
 │   └── dataset.json    # Dataset de regressão
 ├── data/
 │   ├── sample_docs.txt
 │   └── example.md      # Primer sobre RAG, bom corpus de partida
 ├── tests/
-│   └── test_smoke.py   # Smoke tests do pipeline e da API
+│   ├── test_smoke.py   # Smoke tests do pipeline e da API
+│   └── test_eval_baseline.py  # Métricas e integridade do dataset do eval
 ├── docs/img/           # Screenshots da demo
 ├── Dockerfile          # Imagem da demo Gradio (HF Spaces)
 ├── Dockerfile.api      # Imagem da API REST
