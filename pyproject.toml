@@ -26,7 +26,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["api", "app"]
+py-modules = ["adaptive_router", "api", "app"]
 
 [tool.setuptools.packages.find]
 include = ["evals*"]

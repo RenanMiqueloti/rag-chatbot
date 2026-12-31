@@ -47,6 +47,7 @@ cp .env.example .env       # define LLM_PROVIDER + a key correspondente
 | Modo | Comando | URL |
 |---|---|---|
 | CLI interativa | `python3 app.py` | — |
+| CLI com roteador de busca | `python3 adaptive_router.py` | — |
 | API REST | `uvicorn api:app --reload` | http://localhost:8000 |
 | Demo Gradio local | `python3 gradio_app.py` | http://localhost:7860 |
 | Evals LLM-as-judge | `python3 -m evals.evaluate` | — |
@@ -72,6 +73,8 @@ graph LR
 | **retrieve** | BM25 + embeddings multilíngues fundidos via Reciprocal Rank Fusion. Para `.md`, splitter preserva H1/H2/H3 e propaga o header parent em sub-chunks. Em queries amplas (`resumo`, `liste tópicos`, `do que trata`), bypassa similarity e devolve todos os chunks (capped em `BROAD_QUERY_MAX_CHUNKS`). | Embeddings cobrem semântica; BM25 captura siglas/IDs literais. RRF combina sem hiperparâmetros. Top-k similarity é incompleto para "resumo" — o bypass evita perda estrutural. |
 | **rerank** | Cross-encoder FlashRank reordena candidatos. Cai pro top-N do RRF se score < `0.5` ou se FlashRank não estiver instalado. Em modo broad, vira pass-through (mantém ordem do retrieve, sem cortar). | Reordenação contextual reduz alucinação. Threshold evita amplificar ruído quando o reranker está fora da distribuição de treino. Pass-through em broad preserva cobertura total. |
 | **generate** | Prompt grounded + citações `[N]` referenciando os documentos numerados no contexto. | Resposta ancorada no contexto; IDs rastreáveis até as fontes na UI. |
+
+`adaptive_router.py` é uma variante opcional: um LLM classifica a pergunta e escolhe entre só BM25 (termos exatos), o pipeline acima (conceituais) ou sub-perguntas com busca híbrida em cada uma (comparações). Custa 1 ou 2 chamadas de LLM a mais por pergunta. A API e a demo usam o pipeline padrão.
 
 ---
 
@@ -242,6 +245,7 @@ Output: scores por pergunta + média agregada. Útil pra regressão quando troca
 ```
 rag-chatbot/
 ├── app.py              # Pipeline LangGraph: retrieve → rerank → generate
+├── adaptive_router.py  # Variante opcional: escolhe a busca pelo tipo de pergunta
 ├── api.py              # FastAPI: /query, /stream, /health + rate limiting
 ├── gradio_app.py       # Demo Gradio (HF Spaces) + defesas (rate limit, Tor block)
 ├── rate_limits.py      # is_rate_limit helper + DailyRequestBudget
@@ -253,7 +257,8 @@ rag-chatbot/
 │   ├── sample_docs.txt
 │   └── example.md      # Primer sobre RAG, bom corpus de partida
 ├── tests/
-│   └── test_smoke.py   # Smoke tests do pipeline e da API
+│   ├── test_smoke.py   # Smoke tests do pipeline e da API
+│   └── test_*.py       # Roteador, RRF, fallback do rerank, contrato da API
 ├── docs/img/           # Screenshots da demo
 ├── Dockerfile          # Imagem da demo Gradio (HF Spaces)
 ├── Dockerfile.api      # Imagem da API REST
