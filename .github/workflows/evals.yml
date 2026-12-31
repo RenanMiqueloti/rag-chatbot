@@ -3,9 +3,14 @@ name: Evals (baseline)
 # Roda o eval com baseline (evals/baseline.py) em runner do GitHub, sem chave
 # de API: embeddings, re-rank e o LLM (Qwen2.5-1.5B-Instruct) rodam em CPU.
 # Publica a tabela no resumo do job e os resultados como artifact.
+#
+# Em todo PR que mexe no pipeline: só retrieval (poucos minutos).
+# Geração completa (~1 h em CPU): manualmente (workflow_dispatch) ou num PR
+# com o label "eval-completo".
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, labeled]
     paths:
       - "app.py"
       - "requirements.txt"
@@ -27,7 +32,7 @@ permissions:
 
 jobs:
   baseline:
-    name: baseline (retrieval + geração)
+    name: baseline
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -49,6 +54,7 @@ jobs:
       - name: Retrieval
         run: python -m evals.baseline --retrieval-only --limit "$LIMIT" --out evals/results
       - name: Retrieval + geração
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'eval-completo')
         run: python -m evals.baseline --limit "$LIMIT" --out evals/results
       - name: Resumo
         if: always()

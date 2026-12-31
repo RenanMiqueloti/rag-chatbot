@@ -230,7 +230,7 @@ python -m evals.baseline --retrieval-only  # só retrieval, ~1 min
 python -m evals.baseline --generator app   # usa o LLM_PROVIDER do .env
 ```
 
-O workflow `Evals (baseline)` roda o mesmo eval no GitHub em todo PR que mexe em `app.py` ou `evals/`. Tabela completa em [`evals/results/RESULTS.md`](evals/results/RESULTS.md).
+O workflow `Evals (baseline)` roda a parte de retrieval em todo PR que mexe em `app.py` ou `evals/`, e o eval completo quando é disparado à mão ou quando o PR recebe o label `eval-completo`. Tabela completa em [`evals/results/RESULTS.md`](evals/results/RESULTS.md).
 
 **Retrieval** (67 chunks, contexto top-5)
 
