@@ -557,10 +557,6 @@ def _build_app():
         theme=THEME,
         css=CSS,
         footer_links=["gradio"],
-        # Gradio por default whitelista /tmp/gradio no file-serving — é
-        # onde os uploads de visitantes acabam. Bloqueia explicitamente
-        # pra ninguém ler doc bruto de outra sessão via /file=<path>.
-        blocked_paths=["/tmp/gradio"],
     )
 
 

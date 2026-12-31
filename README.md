@@ -140,7 +140,6 @@ Construída com `Dockerfile` (SDK Docker, porta 7860). Sessão isolada por usuá
 
 - Rate limit por IP em `/gradio_api/*` (default `30/min`, `300/h`, in-memory).
 - Bloqueio de IPs em [Tor exit list](https://check.torproject.org/torbulkexitlist) — fetch na startup com fallback pro snapshot local (`tor_exit_nodes.txt`).
-- `blocked_paths=["/tmp/gradio"]` no mount — fecha file-serving de uploads de outras sessões.
 
 Não defende contra atacante motivado (proxies residenciais, IPv6, restart reseta contadores). Cobre abuso casual: scripts rasteiros, abas anônimas em rajada, Tor exits comuns.
 
