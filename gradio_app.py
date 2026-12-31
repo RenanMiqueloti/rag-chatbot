@@ -169,12 +169,15 @@ def index_files(files, current_state):
         yield current_state, _status_chip("Envie ao menos um arquivo (.txt, .md ou .pdf).", "error")
         return
 
+    paths = [f.name for f in files]
     uploads_done = (current_state or {}).get("uploads", 0)
     if uploads_done >= MAX_INDEX_OPERATIONS_PER_SESSION:
+        _cleanup_upload_files(paths)
         yield current_state, _status_chip(QUOTA_INDEX_MSG, "error")
         return
 
     if len(files) > MAX_FILES_PER_SESSION:
+        _cleanup_upload_files(paths)
         yield (
             current_state,
             _status_chip(
@@ -189,9 +192,11 @@ def index_files(files, current_state):
         try:
             size_mb = os.path.getsize(f.name) / (1024 * 1024)
         except OSError as exc:
+            _cleanup_upload_files(paths)
             yield current_state, _status_chip(f"Erro lendo {Path(f.name).name}: {exc}", "error")
             return
         if size_mb > MAX_FILE_SIZE_MB:
+            _cleanup_upload_files(paths)
             yield (
                 current_state,
                 _status_chip(
@@ -203,6 +208,7 @@ def index_files(files, current_state):
         total_mb += size_mb
 
     if total_mb > MAX_TOTAL_SIZE_MB:
+        _cleanup_upload_files(paths)
         yield (
             current_state,
             _status_chip(
@@ -214,7 +220,6 @@ def index_files(files, current_state):
 
     yield current_state, _status_chip(f"Lendo {len(files)} arquivo(s)…", "active")
 
-    paths = [f.name for f in files]
     try:
         documents = load_documents_from_files(paths)
     except (EmptyDocumentError, ProtectedDocumentError, EncodingError) as exc:
